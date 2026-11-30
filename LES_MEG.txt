@@ -1,0 +1,9 @@
+UKE 49 – UTGANGSSTILLING
+
+Dette er en installérbar webapp (PWA) med sjekkliste og automatisk lagring på enheten.
+
+VIKTIG: For å installere den som app på Android må filene publiseres på en HTTPS-nettside.
+Åpne deretter nettsiden i Chrome → menyen ⋮ → «Installer app» eller «Legg til på startskjermen».
+Når den først er installert, kan den åpnes som en egen app og fungerer også uten nett etter første åpning.
+
+Ikke åpne index.html i en teksteditor. Det er appens kildefil.

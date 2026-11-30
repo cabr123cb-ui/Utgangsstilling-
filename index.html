@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#477f3d">
+<meta name="description" content="Treningsliste for utgangsstilling – uke 49">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Uke 49 – Utgangsstilling</title>
+<style>
+:root{--green:#477f3d;--bg:#f5f6f2;--ink:#242820;--muted:#687064}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--green);color:white;padding:22px 18px 18px;position:sticky;top:0;z-index:2;box-shadow:0 2px 8px #0002}
+h1{font-size:24px;margin:0 0 4px} header p{margin:0;opacity:.92}
+main{max-width:720px;margin:auto;padding:14px}
+.progress-wrap{background:white;border-radius:14px;padding:13px 15px;margin:0 0 14px;box-shadow:0 1px 4px #0000000d}
+.progress-line{height:9px;background:#e6e9e2;border-radius:99px;overflow:hidden;margin-top:8px}
+#bar{height:100%;width:0;background:var(--green);transition:width .2s}
+section{background:white;border-radius:14px;padding:15px;margin:12px 0;box-shadow:0 1px 4px #0000000d}
+h2{font-size:17px;line-height:1.3;color:var(--green);margin:0 0 10px}
+.item{display:flex;gap:12px;align-items:flex-start;padding:11px 2px;border-top:1px solid #edf0ea;cursor:pointer}
+.item:first-of-type{border-top:0}
+input[type=checkbox]{width:23px;height:23px;flex:0 0 23px;margin:1px 0 0;accent-color:var(--green)}
+.item span{flex:1}
+.item:has(input:checked) span{text-decoration:line-through;color:var(--muted)}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin:10px 0 18px}
+button{border:1px solid #cbd2c5;background:white;color:var(--ink);border-radius:10px;padding:10px 13px;font:inherit}
+small{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:8px 12px 28px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Uke 49 – Utgangsstilling</h1>
+  <p>Se tips · Tren · Kryss ut!</p>
+</header>
+<main>
+  <div class="progress-wrap">
+    <div><strong>Din fremgang</strong> <span id="count" style="float:right">0 av 53</span></div>
+    <div class="progress-line"><div id="bar"></div></div>
+    <small>Avkryssingene lagres automatisk på denne enheten.</small>
+  </div>
+  <div class="actions"><button id="reset" type="button">Nullstill sjekklisten</button></div>
+  <div id="checklist"></div>
+</main>
+<footer>Uke 49 · Utgangsstilling</footer>
+<script>
+const sections = [
+["Inn læring med lokking + targethånd",[
+"Du får til håndbevegelsen uten hund",
+"Hunden inntar utgangsstilling når du vrir godbithånden (gjør hele bevegelsen = mye hjelp)",
+"Hunden inntar utgangsstilling når du setter godbithånden rett ned (halve bevegelsen = mindre hjelp)",
+"Hunden inntar utgangsstilling når du setter ned hånda uten godbit i (= lite hjelp)",
+"Hunden inntar utgangsstilling uten hjelp, kun på verbalt signal",
+"Hunden kan innta utgangsstilling fra alle vinkler (forfra, fra sidene og bakfra)",
+"Hunden kan innta utgangsstilling i nye miljø"
+]],
+["Bakpartskontroll med kassemetoden",[
+"Hunden stiller seg velvillig med forbeina på en forhøyet target (f.eks. en kasse/krakk/kloss)",
+"Hunden kan stå i posisjon overfor deg (kl. 6 og 2)",
+"Hunden kan bevege seg gradvis mot høyre",
+"Hunden kan bevege seg gradvis mot venstre",
+"Hunden kan snurre 360 grader/gå rundt hele targeten (begge veier)",
+"Hunden kan følge deg rundt på targeten, i posisjon (på høyre eller venstre side)",
+"Hunden kan innta utgangsstilling når du stiller deg ved siden av targeten",
+"Hunden kan utføre punktene over på mindre targeter"
+]],
+["«Magnethunden» – frivillighet",[
+"Hunden kan komme frivillig inn i utgangsstilling med noe hjelp (f.eks. sette ned hånda, vektforskyve, bevege hånd eller lignende)",
+"Hunden kan komme frivillig inn i utgangsstilling når du stiller deg opp og står «konkurranselikt» (= uten hjelp)",
+"Hunden kan komme frivillig inn i utgangsstilling flere repetisjoner på rad",
+"Hunden kan komme frivillig inn i utgangsstilling med forstyrrelser rundt",
+"Hunden kan komme frivillig inn i utgangsstilling etter å ha gjort en annen øvelse først (= mini-kjede)",
+"Hunden kan komme frivillig inn i utgangsstilling når dere trener på nye steder (variert miljø)"
+]],
+["Variasjon gir motivasjon",[
+"Sende rundt noe + innta utgangsstilling",
+"Innkalling + utgangsstilling",
+"Gå gjennom beina dine (forfra) og inn i posisjon/utgangsstilling",
+"«Lade hunden» ved å dytte den bort, så den må pushe tilbake og innta utgangsstilling når du slipper opp «presset»",
+"Sette opp en bane: 1. Klossen 2. Inngang rundt/bak 3. Hjelpehånd 4. Frivillig utgangsstilling",
+"Fri ut fra en seng/et teppe og inn i utgangsstilling",
+"Håndtarget + utgangsstilling"
+]],
+["Forstyrrelser og generalisering – øvelser",[
+"Innta utgangsstilling med en forstyrrelse på bakken (f.eks. leke eller matskål)",
+"Innta utgangsstilling når noen lokker på hunden",
+"Innta utgangsstilling når du holder en belønning på motsatt side",
+"Innta utgangsstilling når du holder armene rett ut / oppover / fremover",
+"Innta utgangsstilling når du sitter på huk/kne",
+"Innta utgangsstilling når du står eller sitter på en stol",
+"Innta utgangsstilling når du slipper ned en forstyrrelse idet hunden nærmer seg deg"
+]],
+["Forstyrrelser og generalisering – miljø",[
+"Trene utgangsstilling utenfor en butikk",
+"Trene utgangsstilling på en parkeringsplass",
+"Trene utgangsstilling i nærheten av/ved siden av en annen hund",
+"Trene utgangsstilling i løpet av en vanlig tur",
+"Trene utgangsstilling i skogen",
+"Trene på utgangsstilling utenfor en hundepark (= full kontroll på forstyrrelse INNI parken)",
+"Trene på utgangsstilling i alle rom hjemme (kjøkken, gang, stue, bad, kjeller, soverom osv.)",
+"Trene på utgangsstilling i sentrum"
+]],
+["Inngang rundt/bak fører",[
+"Hunden kan følge en godbit og belønnes ved siden av deg, bak og i posisjon",
+"Hunden kan runde deg når du reduserer hjelpen/antall belønningspunkter",
+"Hunden kan runde deg ved hjelp av håndtarget",
+"Hunden kan runde deg på verbalt signal",
+"Hunden kan runde deg og ende sittende i utgangsstilling",
+"Hunden kan gå rundt/bak deg og inn i posisjon i høy fart",
+"Hunden kan gå rundt/bak deg og inn i posisjon fra ulike vinkler",
+"Hunden kan runde og innta posisjon etter en øvelse"
+]],
+["Inngang i front (deretter ved siden)",[
+"Hunden kan komme i front ved hjelp av en høy target/plattform (står på denne)",
+"Hunden kan komme inn i front ved hjelp av en mindre target (stiller seg på denne)",
+"Hunden kan komme inn i front ved hjelp av håndtarget (en eller to hender)",
+"Hunden kan komme inn i front på verbalt signal",
+"Hunden kan komme inn i front + gå gjennom beina dine og inn på siden (i posisjon)",
+"Hunden kan komme inn i front + direkte inn på siden (både til høyre og venstre)",
+"Hunden kan komme inn i front + rundt/bak fører og inn i posisjon ved din side",
+"Hunden kan komme inn i front med forskjellige belønningsplasseringer (f.eks. leke uten hake eller godbit i munnen som spyttes)"
+]]
+];
+const root=document.getElementById('checklist');
+let total=0;
+sections.forEach(([heading,items],si)=>{
+ const section=document.createElement('section');
+ const h=document.createElement('h2'); h.textContent=heading; section.appendChild(h);
+ items.forEach((label,ii)=>{
+  total++;
+  const id=`u49-${si}-${ii}`;
+  const row=document.createElement('label'); row.className='item';
+  const cb=document.createElement('input'); cb.type='checkbox'; cb.id=id;
+  cb.checked=localStorage.getItem(id)==='1';
+  cb.addEventListener('change',()=>{localStorage.setItem(id,cb.checked?'1':'0');update()});
+  const span=document.createElement('span'); span.textContent=label;
+  row.append(cb,span); section.appendChild(row);
+ });
+ root.appendChild(section);
+});
+function update(){
+ let done=0;
+ document.querySelectorAll('input[type=checkbox]').forEach(cb=>{if(cb.checked)done++});
+ document.getElementById('count').textContent=`${done} av ${total}`;
+ document.getElementById('bar').style.width=(done/total*100)+'%';
+}
+document.getElementById('reset').addEventListener('click',()=>{
+ if(confirm('Vil du nullstille alle avkryssingene?')){
+  document.querySelectorAll('input[type=checkbox]').forEach(cb=>{cb.checked=false;localStorage.removeItem(cb.id)});
+  update();
+ }
+});
+update();
+</script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{})); }</script>
+</body>
+</html>

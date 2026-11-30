@@ -1,0 +1,18 @@
+{
+  "name": "Uke 49 – Utgangsstilling",
+  "short_name": "Uke 49",
+  "description": "Sjekkliste for hundetrening – utgangsstilling",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6f2",
+  "theme_color": "#477f3d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
