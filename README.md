@@ -1,0 +1,2 @@
+# Utgangsstilling-
+Sjekkliste
