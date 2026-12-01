@@ -1,12 +1,13 @@
 {
-  "name": "Uke 49 – Utgangsstilling",
-  "short_name": "Uke 49",
-  "description": "Sjekkliste for hundetrening – utgangsstilling",
+  "name": "Dogfinity Motivasjonskurs – Uke 49: Utgangsstilling",
+  "short_name": "Dogfinity Uke 49",
+  "description": "Dogfinity Motivasjonskurs – Uke 49: Utgangsstilling",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f6f2",
-  "theme_color": "#477f3d",
+  "background_color": "#f5f7fc",
+  "theme_color": "#17233f",
+  "lang": "no",
   "icons": [
     {
       "src": "icon.svg",
