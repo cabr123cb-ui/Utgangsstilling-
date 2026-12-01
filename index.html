@@ -96,6 +96,35 @@ footer{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#8a809a;padding
 @media(min-width:600px){header{padding-left:max(24px,calc((100% - 720px)/2));padding-right:max(24px,calc((100% - 720px)/2))}}
 </style>
 
+
+<style>
+:root{--navy:#17233f;--blue:#3157a4;--violet:#7655c8;--mint:#dff6ef;--ink:#202941;--paper:#f5f7fc;--muted:#69748a}
+body{background:radial-gradient(ellipse at 95% 0%,#e9e4ff 0,transparent 36%),var(--paper);color:var(--ink)}
+header{position:relative;top:auto;overflow:hidden;background:linear-gradient(125deg,#17233f 0%,#294b87 58%,#7655c8 100%);color:white;text-align:left;padding:25px 21px 24px;border-radius:0 0 27px 27px;box-shadow:0 10px 28px #1c2e552b;border:0}
+header:before{content:"";position:absolute;width:210px;height:210px;border:1px solid #ffffff24;border-radius:50%;right:-65px;top:-90px;box-shadow:0 0 0 24px #ffffff0c,0 0 0 50px #ffffff08}
+.brandline{display:flex;align-items:center;gap:9px;font-weight:900;letter-spacing:.16em;font-size:13px;color:#dff6ef}
+.paw{font-size:24px;letter-spacing:0}
+.course-label{display:inline-block;margin-top:18px;padding:5px 10px;border:1px solid #ffffff5c;border-radius:30px;font-size:10px;font-weight:800;letter-spacing:.16em;color:#e9e4ff}
+h1{font-family:system-ui,sans-serif;text-transform:none;font-size:clamp(24px,6vw,31px);line-height:1.15;font-weight:850;letter-spacing:-.04em;margin:11px 0 7px}
+h1 span{color:#a9e8d7}
+header p{font-size:14px;color:#e4eafa;opacity:1}
+main{max-width:760px;padding:18px 15px 28px}
+.progress-wrap{border:1px solid #e3e8f3;background:#fff;border-radius:18px;padding:16px;box-shadow:0 5px 18px #24365b0c}
+.progress-line{height:10px;background:#e9edf6;border-radius:99px}
+#bar{background:linear-gradient(90deg,#4fbd9c,#7655c8);border-radius:99px}
+section{border:1px solid #e6eaf3;border-radius:18px;background:#fff;padding:17px;margin:14px 0;box-shadow:0 5px 18px #24365b0b}
+section:after{content:none}
+h2{font-family:system-ui,sans-serif;text-transform:none;color:#3157a4;font-size:16px;font-weight:800;border:0;padding:0 0 10px;margin-bottom:3px;letter-spacing:-.01em}
+.item{padding:13px 3px;border-top:1px solid #eef1f7;gap:13px}
+input[type=checkbox]{accent-color:#4eae91;width:24px;height:24px;flex-basis:24px;border-radius:7px}
+.item:has(input:checked) span{color:#8992a4}
+.actions{margin:12px 0 18px}
+button{border:1px solid #dce3f0;background:#fff;color:#405174;border-radius:12px;padding:10px 14px;font-weight:650}
+button:active{transform:scale(.98)}
+footer{padding:16px 12px 30px;color:#758099;font-weight:650}
+@media(min-width:600px){header{padding-left:max(24px,calc((100vw - 710px)/2));padding-right:max(24px,calc((100vw - 710px)/2))}}
+</style>
+
 </head>
 <body>
 <header>
