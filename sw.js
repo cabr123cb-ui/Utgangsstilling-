@@ -1,5 +1,5 @@
-const CACHE="uke49-app-v2";
-const FILES=["./","./index.html","./manifest.webmanifest","./icon.svg"];
+const CACHE="uke49-app-v3";
+const FILES=["./","./index.html","./manifest.webmanifest","./icon.svg?v=3"];
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)));
   self.skipWaiting();
