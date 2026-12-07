@@ -1,0 +1,20 @@
+{
+  "id": "/Utgangsstilling-/uke50/",
+  "name": "Dogfinity Motivasjonskurs – Uke 50: Verktøy",
+  "short_name": "Dogfinity Uke 50",
+  "description": "UKE 50 – Verktøy",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7f2",
+  "theme_color": "#4d9140",
+  "lang": "no",
+  "icons": [
+    {
+      "src": "../icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
